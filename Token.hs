@@ -6,11 +6,12 @@ data Kind
     | Number Double -- Values, that carry data
     | Text String
     | Identifier String
-    | Plus | Minus | Multiply | Divide | Equals -- Operators
+    | Plus | Minus | Multiply | Divide -- Operators
     | Equals | DoubleEquals | Not | NotEqual
     | Less | LessEqual | Greater | GreaterEqual
     | LeftParen | RightPaten | LeftBrace | RightBrace | Comma | Semicolon | Colon
     | Eof -- End of File
+    deriving (Show, Eq)
 
 data Token = Token -- Data creates new type
     {   kind :: Kind,
