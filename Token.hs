@@ -13,7 +13,7 @@ data Kind
     | Eof -- End of File
 
 data Token = Token -- Data creates new type
-    { 
+    {   kind :: Kind,
         line :: Int -- Constructor 
                     -- :: means it has the type 
                     -- line used for Error Messages
