@@ -19,3 +19,12 @@ scan ln source = case source of
         If it doesn't match, scan rest of list.
     -}
     ch : rest | ch `elem` " \t\r" -> scan ln rest 
+    '/' : '/' : rest -> scan ln  -- if we have 2 slashes, then drop one?
+
+    -- 2 character operations
+    '=' : '=' : rest -> emit DoubleEquals rest 
+    '!' : '=' : rest -> emit NotEquals rest
+    '>' : '=' : rest -> emit GreaterEquals rest
+    '<' : '=' : rest -> emit LessEquals rest
+
+    

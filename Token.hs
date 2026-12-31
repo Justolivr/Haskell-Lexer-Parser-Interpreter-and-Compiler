@@ -7,8 +7,8 @@ data Kind
     | Text String
     | Identifier String
     | Plus | Minus | Multiply | Divide -- Operators
-    | Equals | DoubleEquals | Not | NotEqual
-    | Less | LessEqual | Greater | GreaterEqual
+    | Equals | DoubleEquals | Not | NotEquals
+    | Less | LessEquals | Greater | GreaterEquals
     | LeftParen | RightPaten | LeftBrace | RightBrace | Comma | Semicolon | Colon
     | Eof -- End of File
     deriving (Show, Eq)
