@@ -42,5 +42,21 @@ scan ln source = case source of
     '}' : rest -> emit RightBrace rest
     ',' : rest -> emit Comma rest
     ';' : rest -> emit Semicolon rest
+
+    -- need to handle token that are more than one or two characters
+    {- quote means some text is starting -> read until closing quote
+       digit means number -> read until digits run out. Allow one decimal point
+       letter or underscore means word -> reads a whole word
+       anything else isnt part of language -}
+    
+    '"' : rest -> case break (`elem` "\"\n") rest of (text, '"' : after) -> emit (Text text) after _ -> failWith "string is missing the closing quote"
+    c : _ | isDigit c ->
+                let (number, rest) =
+
+    isWordStart :: Char -> Bool -- to check what the start of the word is
+    isWordStart c = isAsciiLower c || isAsciiUpper c || c == '_'
+
+    isWordChar :: Char -> Bool -- check if character is a character or a digit
+    isWordChar c = isWordStart c || isDigit c
     
     
