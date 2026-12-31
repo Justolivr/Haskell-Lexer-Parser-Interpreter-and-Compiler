@@ -27,4 +27,20 @@ scan ln source = case source of
     '>' : '=' : rest -> emit GreaterEquals rest
     '<' : '=' : rest -> emit LessEquals rest
 
+    -- 1 character operations
+    '=' : rest -> emit Equals rest
+    '!' : rest -> emit Not rest
+    '>' : rest -> emit Greater rest
+    '<' : rest -> emit Less rest
+    '+' : rest -> emit Plus rest
+    '-' : rest -> emit Minus rest
+    '*' : rest -> emit Multiply rest
+    '/' : rest -> emit Divide rest
+    '(' : rest -> emit LeftParen rest
+    ')' : rest -> emit RightParen rest
+    '{' : rest -> emit LeftBrace rest
+    '}' : rest -> emit RightBrace rest
+    ',' : rest -> emit Comma rest
+    ';' : rest -> emit Semicolon rest
+    
     

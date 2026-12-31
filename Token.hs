@@ -9,7 +9,7 @@ data Kind
     | Plus | Minus | Multiply | Divide -- Operators
     | Equals | DoubleEquals | Not | NotEquals
     | Less | LessEquals | Greater | GreaterEquals
-    | LeftParen | RightPaten | LeftBrace | RightBrace | Comma | Semicolon | Colon
+    | LeftParen | RightParen | LeftBrace | RightBrace | Comma | Semicolon
     | Eof -- End of File
     deriving (Show, Eq)
 
