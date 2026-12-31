@@ -53,6 +53,14 @@ scan ln source = case source of
     c : _ | isDigit c ->
                 let (number, rest) =
 
+    -- need function to split numbers off the front (including if it has a decimal point)
+    splitNumber :: String -> (String, String)
+    splitNumber source = case split isDigit source of (whole, '.' : rest@(d : _)) | isDigit d ->
+        let (decimals, after) = split isDigit rest
+        in (whole ++ "." ++ decimals, after)
+    result -> result
+
+       
     isWordStart :: Char -> Bool -- to check what the start of the word is
     isWordStart c = isAsciiLower c || isAsciiUpper c || c == '_'
 
