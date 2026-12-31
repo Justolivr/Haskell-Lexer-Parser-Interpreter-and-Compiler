@@ -60,7 +60,20 @@ scan ln source = case source of
         in (whole ++ "." ++ decimals, after)
     result -> result
 
-       
+    -- need function to identify words like if, else, etc or any other identifiers.
+    kwIdentifier :: String -> Kind
+    kwIdentifier word = case word of 
+        "let" -> KwLet
+        "print" -> KwPrint
+        "if" -> KwIf
+        "else" -> KwElse
+        "while" -> KwWhile
+        "function" -> KwFunction
+        "return" -> KwReturn
+        "true" -> KwTrue
+        "false" -> KwFalse
+        _ -> Identifier word
+
     isWordStart :: Char -> Bool -- to check what the start of the word is
     isWordStart c = isAsciiLower c || isAsciiUpper c || c == '_'
 
