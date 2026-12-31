@@ -1,8 +1,8 @@
 module Main (main) where
 
-import Lexer (tokenise)
+import Lexer.Lexer (tokenise)
 import System.Exit (exitFailure)
-import Token
+import Lexer.Token
 
 tests :: [(String, Either String [Kind])]
 tests =

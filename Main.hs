@@ -1,9 +1,9 @@
 module Main (main) where
 
-import Lexer (tokenise)
+import Lexer.Lexer (tokenise)
 import System.Environment (getArgs)
 import System.Exit (die)
-import Token (Token (..))
+import Lexer.Token (Token (..))
 
 main :: IO ()
 main = do

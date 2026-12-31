@@ -1,4 +1,4 @@
-module Token (Kind(..), Token(..)) where -- Name is Token and lists what other files can use when they import Token. ADDED Kind as the kind of token.
+module Lexer.Token (Kind(..), Token(..)) where -- Name is Token and lists what other files can use when they import Token. ADDED Kind as the kind of token.
 
 data Kind
     -- Keywords created to avoid clashes in Haskell (like True)

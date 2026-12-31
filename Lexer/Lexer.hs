@@ -1,7 +1,7 @@
-module Lexer (tokenise) where
+module Lexer.Lexer (tokenise) where
 
 import Data.Char (isAsciiLower, isAsciiUpper, isDigit)
-import Token
+import Lexer.Token
 
 -- tokenise turns a program into tokens
 tokenise :: String -> Either String [Token]
