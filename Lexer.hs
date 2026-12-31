@@ -51,7 +51,16 @@ scan ln source = case source of
     
     '"' : rest -> case break (`elem` "\"\n") rest of (text, '"' : after) -> emit (Text text) after _ -> failWith "string is missing the closing quote"
     c : _ | isDigit c ->
-                let (number, rest) =
+                let (number, rest) = splitNumber source
+                in emit (Number (read number)) rest
+          | isWordStart c ->
+                let (word, rest) = split isWordChar source
+                in emit (kwIdentifier word) rest
+          | otherwise -> failWith ("unexpected char '" ++ [c] ++ "'" )
+        where
+            -- put one token in front of whatever
+            emit k rest = (token k ln :) <$> scan ln rest
+            failWith message = Left ("Line " ++ show ln ++ ":" ++ message)
 
     -- need function to split numbers off the front (including if it has a decimal point)
     splitNumber :: String -> (String, String)
