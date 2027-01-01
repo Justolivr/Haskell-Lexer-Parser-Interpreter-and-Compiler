@@ -21,6 +21,14 @@ expression = leftToRight {- Need function to go from left to right-} term operat
         operator Plus = Just Add
         operator Minus = Just Subtract
         operator _ = Nothing
+-- (*) and (/)
+term :: Parser Expr
+
+-- To distinguish negative numbers (via the -)
+unary :: Parser Expr
+
+-- Numbers and brackets
+primary :: Parser Expr
 
 -- Read pieces joined by operators, grouping from the left to the right
 leftToRight :: Parser Expr -> (Kind -> Maybe BinOp) -> Parser Expr
