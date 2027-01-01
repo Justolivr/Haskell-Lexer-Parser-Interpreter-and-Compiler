@@ -9,20 +9,25 @@ type Parser a = [Token] -> Either String (a, [Token])
 -- Function to Parse whole function
 parseExpr :: [Token] -> Either String Expr
 parseExpr tokens = do
-    (expr, rest) <- {- expression needs to be made-} tokens
+    (expr, rest) <- expression tokens
     case rest of
         [Token Eof _] -> Right expr
         _ -> expected "an operator" rest
 
 -- (+) and (-)
 expression :: Parser Expr
-expression = leftToRight {- Need function to go from left to right-} term operator
+expression = leftToRight term operator
     where
         operator Plus = Just Add
         operator Minus = Just Subtract
         operator _ = Nothing
 -- (*) and (/)
 term :: Parser Expr
+term = leftToRight unary operator
+    where 
+        operator Multiply = Just Times
+        operator Divide = Just DividedBy
+        operator _ = Nothing
 
 -- To distinguish negative numbers (via the -)
 unary :: Parser Expr
