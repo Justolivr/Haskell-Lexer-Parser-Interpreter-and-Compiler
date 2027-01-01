@@ -33,3 +33,13 @@ leftToRight piece operator tokens = do
                 (right, after) <- piece rest
                 loop (Binary op left right) after
         loop left rest = Right (left, rest)
+
+-- to build error messages if we get stuck on a token
+expected :: String -> [Token] -> Either String a 
+expected wanted tokens = case tokens of
+    Token Eof ln : _ -> problem ln "the program ended"
+    Token k ln : _ -> problem ln ("found" ++ show k)
+    [] -> Left ("Expected " ++ wanted ++ " but there were no tokens")
+    where
+        problem ln found = 
+            Left ("Line " ++ show ln ++ ": expected " ++ wanted ++ " but " ++ found)
