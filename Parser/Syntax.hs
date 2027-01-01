@@ -1,4 +1,4 @@
-module Syntax (BinaryOp (..), Expr (..)) where
+module Parser.Syntax (BinOp (..), Expr (..)) where
 
 -- Binary Operator (e.g. 4 < 5)
 data BinOp = Add | Subtract | Times | DividedBy
